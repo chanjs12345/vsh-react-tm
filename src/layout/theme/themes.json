@@ -4,7 +4,7 @@
     "--background-color": "#ffffff",
     "--link-color": "#646cff",
     "--link-hover-color": "#747bff",
-    "--button-bg-color": "linear-gradient(135deg,rgba(0, 24, 75, 0.39),rgba(0, 36, 102, 0.295))",
+    "--button-bg-color": "linear-gradient(135deg,rgba(0, 32, 121, 0.41),rgba(1, 128, 167, 0.27))",
     "--button-border-hover": "rgba(255, 255, 255, 0.5)",
     "--dash-head-bg-color": "linear-gradient(to right, #004AAD, #5DE0E6)"
   },

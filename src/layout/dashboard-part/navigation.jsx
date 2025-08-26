@@ -8,16 +8,16 @@ const navItems = [
         label: 'Ticket',
         key: 'ticket',
         children: [
-            { label: '📱 Open Ticket', to: '/dashboard/product/phone' },
-            { label: '💻 Confirmed Ticket', to: '/dashboard/product/tab' }
+            { label: 'Open Ticket', to: '/dashboard/product/phone' },
+            { label: 'Confirmed Ticket', to: '/dashboard/product/tab' }
         ]
     },
     {
         label: 'Settings',
         key: 'settings',
         children: [
-            { label: '🔧 Preferences', to: '/dashboard/settings/preferences' },
-            { label: '🔒 Security', to: '/dashboard/settings/security' }
+            { label: 'Preferences', to: '/dashboard/settings/preferences' },
+            { label: 'Security', to: '/dashboard/settings/security' }
         ]
     }
 ]
@@ -79,14 +79,14 @@ export const Navigation = () => {
                 )
 
                 return (
-                    <li
+                    <li 
                         key={item.label}
                         onMouseEnter={() => isDesktop && setOpenSubmenus(prev => ({ ...prev, [item.key]: true }))}
                         onMouseLeave={() => isDesktop && setOpenSubmenus(prev => ({ ...prev, [item.key]: false }))}
                     >
                         <div
                             onClick={() => !isDesktop && handleToggle(item.key)}
-                            className={styles["nav-item-with-children"]}
+                            className={styles["nav-item-with-children"]} 
                         >
                             {item.label}
                             <span className="arrow">{isOpen ? '▲' : '▼'}</span>

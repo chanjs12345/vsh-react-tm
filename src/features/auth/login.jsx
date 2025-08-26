@@ -3,15 +3,17 @@ import styles from "../../css/loginPage.module.css";
 import logo from "../../assets/vsh_logo.png";
 import { useLoginMutation } from '../../app/apiSlices/authApiSlices.js';
 import { useDispatch } from 'react-redux';
-import { setCredentials } from './authSlice.js'; // adjust path if needed
+import { setCredentials } from './authSlice.js'; 
 import { useNavigate } from 'react-router-dom';
 
 export const Login = () => {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+
     const [login, { isLoading, isError, error }] = useLoginMutation();
     const dispatch = useDispatch();
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -19,11 +21,8 @@ export const Login = () => {
             const userData = await login({ username, password }).unwrap();
             console.log("Login success:", userData);
 
-            // ✅ Save token to Redux state
             dispatch(setCredentials({ accessToken: userData.accessToken }));
-
-            navigate('/dashboard')
-
+            navigate('/dashboard');
         } catch (err) {
             console.error("Login failed:", err);
         }
@@ -55,12 +54,19 @@ export const Login = () => {
                     <label htmlFor="password">Password:</label>
                     <div className={styles["button-container"]}>
                         <input
-                            type="password"
+                            type={showPassword ? "text" : "password"}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             required
                         />
-                        <button type="button">show</button>
+                        <button
+                            type="button"
+                            onMouseDown={() => setShowPassword(true)}
+                            onMouseUp={() => setShowPassword(false)}
+                            onMouseLeave={() => setShowPassword(false)}
+                        >
+                            Show
+                        </button>
                     </div>
                 </fieldset>
                 <button type="submit" value="Login" disabled={isLoading}>

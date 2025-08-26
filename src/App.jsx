@@ -6,6 +6,7 @@ import { Dashboard } from './layout/dashboard'
 import { LoginPage } from './layout/loginPage'
 import { RequireAuth } from './features/auth/requireAuth'
 import { ToastContainer, Slide } from 'react-toastify'
+import { Profile } from './features/profile/profile'
 
 function App() {
 
@@ -17,9 +18,9 @@ function App() {
 
       {/* Add redirect if not login*/}
       <Route element={<RequireAuth/>}>
-              <Route path="/dashboard" element={<Dashboard/>} >
+        <Route path="/dashboard" element={<Dashboard/>} >
         <Route index element={<Navigate to="/dashboard/profile" replace/>} />
-        <Route path="profile" element={<Default />} />
+        <Route path="profile" element={<Profile/>} />
         <Route path="calendar" element={<Default />} />
         <Route path="product/phone" element={<Default />} />
         <Route path="product/tab" element={<Default />} />
