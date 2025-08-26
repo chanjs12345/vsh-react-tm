@@ -1,11 +1,11 @@
 import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
 //fbq here is a tool in redux that make the base for every request.
 //create api is basically create API and point where to send
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 import {setCredentials, logout } from '../../features/auth/authSlice';
 import { toast } from 'react-toastify';
 
-const requestUrl = 'http://192.168.1.69:2025'
+const requestUrl = 'http://192.168.1.69:2025' //for testing
 
 export const baseQuery = fetchBaseQuery({ 
     baseUrl: requestUrl ? requestUrl : `${window.location.protocol}//${window.location.host}`,

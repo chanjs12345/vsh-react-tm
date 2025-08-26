@@ -109,3 +109,51 @@ button:focus-visible {
     color: #747bff;
   }
 }
+
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.6em 1em;
+  font-size: 1em;
+  font-family: inherit;
+  color: var(--button-text-color);
+  background: var(--button-bg-color);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--button-outline-color);
+  outline-offset: 2px;
+  border-color: var(--link-color);
+  box-shadow: 0 0 8px rgba(100, 108, 255, 0.3);
+  background: var(--button-bg-color);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--link-hover-color);
+}
+
+select {
+  cursor: pointer;
+}
+
+select option {
+  background: rgb(28, 56, 92);
+  color: var(--button-text-color);
+}
+
+select option:hover,
+select option:checked {
+  background: var(--link-hover-color);
+  color: var(--button-text-color);
+}
