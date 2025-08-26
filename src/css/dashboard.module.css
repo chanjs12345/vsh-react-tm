@@ -1,0 +1,145 @@
+/* dashboard.css */
+
+.dashboard-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: var(--dash-head-bg-color);
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.dashboard-main {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    overflow-y:hidden;
+    height: 100%;
+}
+
+.dashboard-nav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 10%;
+    padding: 10px 0px 10px 10px;
+    background-color: var(--dash-nav-bg-color);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.dashboard-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-y: auto; /* ✅ vertical scroll only when needed */
+    width: 100%;
+  }
+  
+
+/* Media query for smartphone width (MOBILE VIEW)*/
+@media (max-width: 1100px) {
+    .dashboard-main {
+        flex-direction: column;
+    }
+
+    .dashboard-content{
+        height: 100vh;
+    }
+
+    .dashboard-nav {
+        display: none;
+    }
+    .dropdown-menu{
+        display: flex; /* Make ul a flex container */
+        padding: 0; /* Remove default padding */
+        margin: 0; /* Remove default margin */
+        list-style-type: none; /* Remove bullet points */
+        flex-direction: column;
+    }
+
+    .dropdown-menu li{
+        flex-direction: column;
+    }
+
+}
+
+.version {
+    font-style: italic;
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--dash-nav-text-color);
+}
+
+.nav-list {
+    color: var(--dash-nav-text-color);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-list li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.nav-list li a, .nav-list li li a{
+    color: var(--dash-nav-text-color);
+}
+
+.nav-list li a:hover, .nav-list li li a:hover {
+    color: var(--dash-nav-hover-text-color);
+}
+
+.nav-list li.active a, .nav-list li li.active a {
+    color: var(--dash-nav-active-text-color);
+}
+
+.nav-list li.active {
+    background-color: var(--dash-nav-active-bg-color);
+    color: var(--dash-nav-active-text-color);
+    border-radius: 4px;
+}
+
+.nav-list li:hover{
+    background-color: var(--dash-nav-hover-bg-color);
+    color: var(--dash-nav-hover-text-color);
+    border-radius: 4px;
+}
+
+.nav-item-with-children {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sub-list {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+.open {
+    max-height: 200px; /* Adjust as needed */
+    opacity: 1;
+}
+
+.closed {
+    max-height: 0;
+    opacity: 0;
+}
+
+
