@@ -5,8 +5,10 @@ import { useNavigate } from 'react-router-dom';
 import {setCredentials, logout } from '../../features/auth/authSlice';
 import { toast } from 'react-toastify';
 
+const requestUrl = 'http://192.168.1.69:2025'
+
 export const baseQuery = fetchBaseQuery({ 
-    baseUrl: `${window.location.protocol}//${window.location.host}`,
+    baseUrl: requestUrl ? requestUrl : `${window.location.protocol}//${window.location.host}`,
     credentials: 'include',
     prepareHeaders: (headers, { getState }) => {
         // Get the token from localStorage or Redux state

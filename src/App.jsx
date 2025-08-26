@@ -16,7 +16,7 @@ function App() {
       <Route path="/login" element={<LoginPage/>} />
 
       {/* Add redirect if not login*/}
-      <RequireAuth>
+      <Route element={<RequireAuth/>}>
               <Route path="/dashboard" element={<Dashboard/>} >
         <Route index element={<Navigate to="/dashboard/profile" replace/>} />
         <Route path="profile" element={<Default />} />
@@ -25,7 +25,7 @@ function App() {
         <Route path="product/tab" element={<Default />} />
         <Route path="*" element={<Error />} />
       </Route>
-      </RequireAuth>
+      </Route>
 
 
       <Route path="*" element={<Error/>} />
