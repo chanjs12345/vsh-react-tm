@@ -31,7 +31,7 @@ body {
   --button-bg-hover-color: rgba(255, 255, 255, 0.2);
   --button-border-color: rgba(255, 255, 255, 0.5);
   --button-border-hover-color: rgba(255, 255, 255, 0.5);
-  --button-box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.2), 0 4px 30px rgba(0, 0, 0, 0.1);
+  --button-box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.1), 0 4px 8px rgba(0, 0, 0, 0.05);
   --button-outline-color: rgba(255, 255, 255, 0.4);
 
   --dash-head-bg-color: linear-gradient(to right, #004AAD, #5DE0E6);
@@ -41,6 +41,8 @@ body {
   --dash-nav-text-color: #ffffff;
   --dash-nav-hover-text-color: #247cff;
   --dash-nav-active-text-color: #247cff;
+
+  --content-bg-color: #f9f9f9;
 
   /* System settings */
   font-synthesis: none;

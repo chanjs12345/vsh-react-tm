@@ -6,7 +6,8 @@
     "--link-hover-color": "#747bff",
     "--button-bg-color": "linear-gradient(135deg,rgba(0, 32, 121, 0.41),rgba(1, 128, 167, 0.27))",
     "--button-border-hover": "rgba(255, 255, 255, 0.5)",
-    "--dash-head-bg-color": "linear-gradient(to right, #004AAD, #5DE0E6)"
+    "--dash-head-bg-color": "linear-gradient(to right, #004AAD, #5DE0E6)",
+    "--content-bg-color": "#f9f9f9"
   },
   "dark": {
     "--text-color": "rgba(255, 255, 255, 0.87)",
@@ -15,6 +16,7 @@
     "--link-hover-color": "#535bf2",
     "--button-bg-color": "#1a1a1a",
     "--button-border-hover": "#646cff",
-    "--dash-head-bg-color": "linear-gradient(to right, #020f20, #153e41)"
+    "--dash-head-bg-color": "linear-gradient(to right, #020f20, #153e41)",
+    "--content-bg-color": "black"
   }
 }
