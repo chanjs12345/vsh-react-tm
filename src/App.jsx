@@ -7,6 +7,7 @@ import { LoginPage } from './layout/loginPage'
 import { RequireAuth } from './features/auth/requireAuth'
 import { ToastContainer, Slide } from 'react-toastify'
 import { Profile } from './features/profile/profile'
+import { OneTicket } from './features/ticketDetail/oneTicket'
 
 function App() {
 
@@ -25,6 +26,7 @@ function App() {
         <Route path="product/phone" element={<Default />} />
         <Route path="product/tab" element={<Default />} />
         <Route path="*" element={<Error />} />
+        <Route path="ticket/:id" element={<OneTicket/>}/>
       </Route>
       </Route>
 
