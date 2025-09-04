@@ -20,7 +20,7 @@ export const DashboardHeader = () => {
         <div className={styles["dashboard-header"]}>
             <img src={logo} alt="logo" className="dashboard-logo" style={{ maxWidth: "100px" }} />
             <div style={{ display: 'flex', flexDirection: 'row', gap: '10px'}}>
-                <ThemeSwitcher />
+                {/* <ThemeSwitcher /> */}
                 <button 
                     className="logout-button" 
                     onClick={handleLogout} 

@@ -1,4 +1,4 @@
-.allContainer{
+.ticketAndNavContainer{
     display: flex;
     flex-direction: column;
       background-color: var(--content-bg-color);
@@ -10,9 +10,9 @@
     display: flex;
     justify-content: space-between;
     margin-bottom: 4px;
-    max-width: 1000px;
     width: 100%;
     flex-direction: column;
+    align-items: center;
 }
 
 .navBar{
@@ -20,19 +20,143 @@
     justify-content: space-between;
     margin-bottom: 4px;
     background-color: white;
-    max-width: 1000px;
     width: 100%;
-    padding: 8px;
+    width: 1150px;
+    padding: 16px 24px;
+    box-shadow: 0 2px 4px #0000001a;
 }
 
 .navButton1{
     display: flex;
-    gap: 12px;
+    gap: 8px;
 }
 
 .navButton2{
     display: flex;
-    gap: 12px;  
+    gap: 8px;  
+}
+
+
+.navButton1 button{
+    align-items: center;
+    background: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    transition: background-color .3s, box-shadow .3s;
+}
+
+.navButton1 button:hover{
+    background: #0056b3;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
+}
+
+.deleteBtn{
+  align-items: center;
+    background: #eb2626;
+    border: none;
+    border-radius: 6px;
+    font-weight: 400;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    transition: background-color .3s, box-shadow .3s;
+    display: flex;
+  gap: 8px;
+}
+
+.deleteBtn:hover{
+    background: #dd0303;
+    color: white;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
+}
+
+.messageBtn{
+    align-items: center;
+    background: #11b334;
+    border: none;
+    border-radius: 6px;
+    font-weight: 400;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    transition: background-color .3s, box-shadow .3s;
+    display: flex;
+  gap: 8px;
+}
+
+.messageBtn:hover{
+    background: #15a334;
+    color: white;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
+}
+
+.duplicateBtn{
+    align-items: center;
+    background: #1cc2db;
+    border: none;
+    border-radius: 6px;
+    font-weight: 400;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    transition: background-color .3s, box-shadow .3s;
+    display: flex;
+  gap: 8px;
+}
+
+.duplicateBtn:hover{
+    background: #17a2b8;
+    color: white;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
+}
+
+.printBtn{
+    align-items: center;
+    background: #2069d8;
+    border: none;
+    border-radius: 6px;
+    font-weight: 400;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    transition: background-color .3s, box-shadow .3s;
+    display: flex;
+  gap: 8px;
+}
+
+.printBtn:hover{
+    background: #174d9e;
+    color: white;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
 }
 
 .byWho{
@@ -43,7 +167,38 @@
 }
 
 
+.status-confirmed {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  background-color: rgb(151, 240, 151);
+  color: black;
+}
 
+.status-pending {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  background-color: rgb(240, 172, 47);
+  color: black;
+}
+
+.status-cancelled {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 400;
+  background-color: rgb(247, 112, 112);
+  color: black;
+}
 
 
 
@@ -91,7 +246,7 @@
   gap: 0.75rem;
 }
 
-.statusBadge {
+/* .statusBadge {
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.75rem;
@@ -100,20 +255,24 @@
   font-weight: 500;
   background-color: #fef3c7;
   color: #92400e;
-}
+} */
 
-.updateButton {
+.updateButton { 
   padding: 0.5rem 1rem;
-  background-color: #059669;
+  background: #397bc2;
   color: white;
   border-radius: 0.5rem;
   border: none;
   cursor: pointer;
   transition: background-color 0.2s;
+  display: flex;
+  gap: 8px;
 }
 
 .updateButton:hover {
-  background-color: #047857;
+  background: #0056b3;
+  color: white;
+  transform: none;
 }
 
 .mainGrid {
@@ -271,6 +430,18 @@
   font-size: 0.875rem;
 }
 
+.equipmentText button{
+    background: transparent;
+    color: black;
+    border: none;
+    box-shadow: none;
+}
+
+.equipmentText button:hover{
+    color: blue;
+    transform: none;
+}
+
 .detailsGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -293,44 +464,72 @@
 }
 
 .actionButton {
-  width: 100%;
-  display: flex;
   align-items: center;
-  justify-content: flex-start;
-  padding: 0.5rem 1rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  background-color: white;
-  cursor: pointer;
-  transition: background-color 0.2s;
+    background: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    width: 100%;
+    transition: background-color .3s, box-shadow .3s;
 }
 
 .actionButton:hover {
-  background-color: #f9fafb;
+      background: #0056b3;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
+    color: white;
 }
 
 .mediaButton {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.5rem;
-  background-color: white;
-  cursor: pointer;
-  transition: background-color 0.2s;
+align-items: center;
+    background: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    width: 100%;
+    transition: background-color .3s, box-shadow .3s;
 }
 
 .mediaButton:hover {
-  background-color: #f9fafb;
+      background: #0056b3;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
+    color: white;
 }
 
 .removeMediaButton {
-  border-color: #fca5a5;
-  color: #dc2626;
+align-items: center;    
+    background: #eb3737;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    justify-content: center;
+    margin-right: 8px;
+    padding: 8px 16px;
+    width: 100%;
+    transition: background-color .3s, box-shadow .3s;
 }
 
 .removeMediaButton:hover {
-  background-color: #fef2f2;
+    background: #dd0303;
+    box-shadow: 0 4px 8px #0003;
+    transform: none;
+    color: white;
 }
 
 .helpText {
@@ -348,4 +547,50 @@
 
 .spaceY2 > * + * {
   margin-top: 0.5rem;
+}
+
+.allPhotoContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: flex-start;
+}
+
+
+.photoContainer {
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  background: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.photoContainer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photoContainer:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Video card */
+.videoContainer {
+  width: 220px;
+  height: 180px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.videoContainer iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  border-radius: 12px;
 }

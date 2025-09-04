@@ -8,8 +8,8 @@ const navItems = [
         label: 'Ticket',
         key: 'ticket',
         children: [
-            { label: 'Open Ticket', to: '/dashboard/product/phone' },
-            { label: 'Confirmed Ticket', to: '/dashboard/product/tab' }
+            { label: 'Open Ticket', to: '/dashboard/opentickets' },
+            { label: 'Confirmed Ticket', to: '/dashboard/confirmedtickets' }
         ]
     },
     {

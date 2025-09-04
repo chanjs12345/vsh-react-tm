@@ -93,6 +93,7 @@
 .nav-list li {
     padding: 10px;
     cursor: pointer;
+    font-size: 14px;
 }
 
 .nav-list li a, .nav-list li li a{

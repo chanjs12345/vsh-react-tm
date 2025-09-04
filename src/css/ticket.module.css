@@ -1,0 +1,699 @@
+/* Main Container */
+.ticketsContainer {
+    display: flex;
+    padding-top: 12px;
+    width: 100%;
+    background-color: #f8f9fa;
+}
+
+.mainContent {
+    padding: 0 20px;
+    flex: 1;
+    max-width: 100%;
+}
+
+.statusPostponed {
+  color: rgba(255, 193, 7, 0.9) !important;
+  font-weight: 600;
+  background: rgba(255, 193, 7, 0.15);
+  border: 1px solid rgba(255, 193, 7, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusWaiting {
+  color: rgba(23, 162, 184, 0.9) !important;
+  font-weight: 600;
+  background: rgba(23, 162, 184, 0.15);
+  border: 1px solid rgba(23, 162, 184, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusCancelled {
+  color: rgba(220, 53, 69, 0.9) !important;
+  font-weight: 600;
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusConfirmed {
+  color: rgba(40, 167, 69, 0.9) !important;
+  font-weight: 600;
+  background: rgba(40, 167, 69, 0.15);
+  border: 1px solid rgba(40, 167, 69, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusWaitingDate {
+  color: rgba(255, 193, 7, 0.9) !important;
+  font-weight: 600;
+  background: rgba(255, 193, 7, 0.15);
+  border: 1px solid rgba(255, 193, 7, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+
+
+/* Page Header */
+.pageHeader {
+    display: flex;
+    text-align: center;
+    margin-bottom: 12px;
+    min-height: 60px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pageHeader h1 {
+    font-weight: 500;
+    font-size: 36px;
+    color: #2c3e50;
+    margin: 0;
+    position: relative;
+  display: inline-block;
+}
+
+.pageHeader h1::after {
+  content: "";
+  display: block;
+  width: 50%;   /* shorten underline */
+  margin: 0 auto; /* center the underline */
+  border-bottom: 2px solid #000;
+  margin-top: 8px;
+}
+
+.pageHeader button{
+    background: #007bff;
+    color: white;
+}
+
+.pageHeader button:hover{
+    background: #0056b3;
+    transform: none;
+}
+
+/* Stats Overview */
+.statsOverview {
+    display: flex;
+    margin-bottom: 24px;
+    background-color: white;
+    padding: 16px;
+    justify-content: space-around;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    gap: 12px;
+}
+
+.statCard,
+.statCardPending,
+.statCardProgress,
+.statCardDone,
+.statCardCancelled {
+    padding: 20px 24px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    flex: 1;
+    min-width: 120px;
+    transition: transform 0.2s ease;
+}
+
+.statCard {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+}
+
+.statCardPending {
+    color: black;
+}
+
+.statCardProgress {
+    color: black;
+}
+
+.statCardDone {
+    color: black;
+}
+
+.statCardCancelled {
+    color: black;
+}
+
+.statCardPending p::before {
+    content: "●";
+    color: rgb(245, 245, 24);
+    margin-right: 6px;
+}
+
+.statCardProgress p::before {
+    content: "●";
+    color: orange;
+    margin-right: 6px;
+}
+
+.statCardDone p::before {
+    content: "●";
+    color: rgb(5, 236, 5);
+    margin-right: 6px;
+}
+
+.statCardCancelled p::before {
+    content: "●";
+    color: red;
+    margin-right: 6px;
+}
+
+
+
+.statCard h4,
+.statCardPending h4,
+.statCardProgress h4,
+.statCardDone h4,
+.statCardCancelled h4 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.statCard p,
+.statCardPending p,
+.statCardProgress p,
+.statCardDone p,
+.statCardCancelled p {
+    font-size: 12px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Filter Buttons */
+.filterButton{
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  margin-left: 8px;
+}
+
+.filterBtn,
+.activeBtn{
+  background: white;
+  color: #007bff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.filterBtn:hover{
+    background: #0056b3;
+  color: white;
+}
+
+.activeBtn {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Filters Section */
+.filtersSection {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.dateFilters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-left: 8px;
+}
+.dateFilters label {
+  font-size: 12px;
+}
+
+/*.dateFilters select {
+  background: white;
+  color: black;
+  padding: 2px 4px;
+  width: 120px;
+  border-radius: 4px;
+  font-size: 12px;
+} */
+.dateFilters input {
+  background: white;
+  color: black;
+  padding: 2px 4px;
+  width: 120px;
+  border: none;
+  font-size: 12px;
+  border-bottom: 1px solid rgb(228, 227, 227);
+}
+.dateFilters option {
+  background-color: white;
+  color: black;
+}
+.dateFilters button{
+  background: white;
+  color: black;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  border: solid black 1px;
+  margin-left: 4px;
+}
+.dateFilters button:hover{
+  background: black;
+  color: white;
+}
+
+.resetBtn {
+    background: white;
+    color: black;
+    border: solid black 1px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.resetBtn:hover {
+    background: black;
+    color: white;
+    transform: none;
+}
+
+.toggleFilters {
+    display: flex;
+    align-items: center;
+}
+
+.toggleBtn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.toggleBtn:hover {
+    background: #0056b3;
+    color: white;
+    transform: none;
+}
+
+/* Field Filters */
+.fieldFilters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.fieldFilter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: white;
+    border: 1px solid #dee2e6;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fieldFilter:hover {
+    background: #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.fieldFilter input[type="checkbox"] {
+    accent-color: #007bff;
+    cursor: pointer;
+}
+
+.fieldFilter label {
+    cursor: pointer;
+    font-weight: 500;
+    color: #495057;
+}
+
+/* Table Container */
+.tableContainer {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    border: 1px solid #e9ecef;
+
+    /* FIX: make table scrollable */
+    overflow-x: auto;
+
+    /* vertical scroll */
+
+}
+
+/* Table Styles */
+.ticketsTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-width: 600px;
+    /* ensures horizontal scrolling if too many columns */
+}
+
+.tableHeader {
+    /* background: linear-gradient(135deg, #007bff 0%, #0056b3 100%); */
+    background: white;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.headerCell {
+    color: #8a92a3;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 20px;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.headerCell:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.headerCell:first-child {
+    padding-left: 24px;
+}
+
+.headerCell:last-child {
+    padding-right: 24px;
+}
+
+.tableBody {
+    background: white;
+}
+
+.tableRow {
+    border-bottom: 1px solid #f1f3f4;
+    transition: all 0.2s ease;
+}
+
+.tableRow:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tableRow:last-child {
+    border-bottom: none;
+}
+
+
+.tableCell {
+    padding: 16px 20px;
+    color: #495057;
+    font-weight: 400;
+    vertical-align: middle;
+    border: none;
+}
+
+.tableCell:first-child {
+    padding-left: 24px;
+    font-weight: 600;
+    color: #212529;
+}
+
+.tableCell:last-child {
+    padding-right: 24px;
+}
+
+.tableCellBtn{
+    padding: 16px 20px;
+    color: #495057;
+    font-weight: 400;
+    vertical-align: middle;
+    border: none;
+    gap: 4px;
+}
+
+.tableCellBtn:first-child {
+    padding-left: 24px;
+    font-weight: 600;
+    color: #212529;
+}
+
+.tableBtn{
+    display: flex;
+}
+
+
+
+/* Status Styles */
+.statusDone,
+.statusCompleted {
+    color: #28a745 !important;
+    font-weight: 600;
+    background: rgba(40, 167, 69, 0.1);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.statusPending {
+    color: #c4b705 !important;
+    font-weight: 600;
+    background: rgba(255, 238, 7, 0.377);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.statusCancel {
+    color: #dc3545 !important;
+    font-weight: 600;
+    background: rgba(220, 53, 69, 0.1);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.statusInProgress {
+    color: #fd7e14 !important;
+    font-weight: 600;
+    background: rgba(253, 126, 20, 0.1);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+/* Action Button */
+.actionBtn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    min-width: 40px;
+}
+
+.actionBtn:hover {
+    background: #0056b3;
+    color: white;
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.pageButton,
+.activePage {
+    background: white;
+    color: #007bff;
+    border: 2px solid #007bff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    min-width: 40px;
+}
+
+.pageButton:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.activePage {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .statsOverview {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .statCard,
+    .statCardPending,
+    .statCardProgress,
+    .statCardDone,
+    .statCardCancelled {
+        flex: 1 1 45%;
+        min-width: 150px;
+    }
+
+    .filtersSection {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .ticketsTable {
+        font-size: 13px;
+    }
+
+    .headerCell,
+    .tableCell {
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ticketsContainer {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .mainContent {
+        padding: 0 10px;
+    }
+
+    .pageHeader h1 {
+        font-size: 22px;
+    }
+
+    .statsOverview {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .statCard,
+    .statCardPending,
+    .statCardProgress,
+    .statCardDone,
+    .statCardCancelled {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .filterButtons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .filtersSection {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+.dateFilterss {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .tableContainer {
+        margin: 12px 0;
+        border-radius: 8px;
+        overflow-x: auto;
+    }
+
+    .ticketsTable {
+        min-width: 600px;
+        font-size: 12px;
+    }
+
+    .headerCell,
+    .tableCell {
+        padding: 10px 12px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .fieldFilters {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .mainContent {
+        padding: 0 5px;
+    }
+
+    .pageHeader h1 {
+        font-size: 18px;
+    }
+
+    .ticketsTable {
+        font-size: 11px;
+    }
+
+    .filterBtn,
+    .actionBtn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .statCard h4,
+    .statCardPending h4,
+    .statCardProgress h4,
+    .statCardDone h4,
+    .statCardCancelled h4 {
+        font-size: 20px;
+    }
+}

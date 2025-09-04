@@ -4,7 +4,9 @@ import { useSelector } from 'react-redux'
 import styles from '../../css/profile.module.css'
 import LeftDiv from './leftDiv'
 import { useEffect } from 'react'
-
+import Overview from './overview'
+import { FaCommentDots, FaEdit, FaEye } from 'react-icons/fa'
+import { useNavigate } from 'react-router-dom'
 
 export const Profile = () => {
 
@@ -13,19 +15,19 @@ export const Profile = () => {
   const [filters, setFilters] = React.useState(['id', 'date', 'task_type', 'confirmation_status', 'status'])
   const filtered = filters?.join(',')
   const [showFilters, setShowFilters] = React.useState(false);
-  const [startDate, setStartDate]=  React.useState('');
-  const [endDate, setEndDate]=  React.useState('');
-  const [status, setStatus]=  React.useState('');
+  const [startDate, setStartDate] = React.useState('');
+  const [endDate, setEndDate] = React.useState('');
+  const [status, setStatus] = React.useState('');
 
   const { data: allData } = useGetTicketsQuery({ page: 1, limit: 'none', sort: `id:asc`, fields: 'id,status' }) //fetch - pass the argument inside the object
 
   const { data: OneTicket } = useGetTicketsQuery({ page: 1, limit: 1, sort: `id:asc` }) //fetch - pass the argument inside the object
 
-  const { data, isLoading, isSuccess } = useGetTicketsQuery({ page, limit: 10, sort: `${sorting.column}:${sorting.arrangement}`, fields: filtered, date_gte:`${startDate}`, date_lte:`${endDate}`, status:`${status}` }, { refetchOnMountOrArgChange: true }) //fetch - pass the argument inside the object
+  const { data, isLoading, isSuccess } = useGetTicketsQuery({ page, limit: 10, sort: `${sorting.column}:${sorting.arrangement}`, fields: filtered, date_gte: `${startDate}`, date_lte: `${endDate}`, status: `${status}` }, { refetchOnMountOrArgChange: true }) //fetch - pass the argument inside the object
 
   const ticketHeader = OneTicket?.entities[1] ? Object.keys(OneTicket?.entities[1]) : []
 
-
+  const navigate = useNavigate()
   //fx it well 
   function handleSort(columnName) {
     //if your column name same
@@ -57,11 +59,14 @@ export const Profile = () => {
   //tickets here return array of tickets  
   const totalPage = data?.meta?.totalPages
 
+
   useEffect(() => {
-    if (totalPage < page) {
-      setPage(totalPage)
+    if (totalPage === 0) {
+      setPage(1);
+    } else if (page > totalPage) {
+      setPage(1);
     }
-  }, [totalPage, page])
+  }, [totalPage]);
 
   console.log(totalPage)
   console.log(meta)
@@ -70,20 +75,72 @@ export const Profile = () => {
 
 
   function getPagination() {
-    const array = [];
-    for (let i = 1; i <= totalPage; i++) {
-      array.push(
+    const buttons = [];
+    const groupSize = 5;
+
+    if (totalPage === 0) return null;
+
+
+    if (totalPage <= groupSize) {
+      for (let i = 1; i <= totalPage; i++) {
+        buttons.push(
+          <button
+            key={i}
+            onClick={() => setPage(i)}
+            className={page === i ? styles.activePage : styles.pageButton}
+          >
+            {i}
+          </button>
+        );
+      }
+      return buttons;
+    }
+
+
+    const currentGroup = Math.floor((page - 1) / groupSize);
+    const startPage = currentGroup * groupSize + 1;
+    const endPage = Math.min(startPage + groupSize - 1, totalPage);
+
+    if (startPage > 1) {
+      buttons.push(
+        <button
+          key="prev"
+          onClick={() => setPage(startPage - 1)}
+          className={styles.pageButton}
+        >
+          Prev
+        </button>
+      );
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      buttons.push(
         <button
           key={i}
           onClick={() => setPage(i)}
-          className={page === i ? styles.activePageBtn : ''}
+          className={page === i ? styles.activePage : styles.pageButton}
         >
           {i}
         </button>
       );
     }
-    return array;
+
+    if (endPage < totalPage) {
+      buttons.push(
+        <button
+          key="next"
+          onClick={() => setPage(endPage + 1)}
+          className={styles.pageButton}
+        >
+          Next
+        </button>
+      );
+    }
+
+    return buttons;
   }
+
+
 
 
   const handleStartDateChange = (e) => {
@@ -124,9 +181,22 @@ export const Profile = () => {
 
   function getClassName(header, value) {
     if (header === 'status') {
-      if (value === 'done') return styles['status-confirmed'];
-      if (value === 'pending') return styles['status-pending'];
-      if (value === 'cancelled') return styles['status-cancelled'];
+      if (value === 'done') return styles.statusDone;
+      if (value === 'pending') return styles.statusPending;
+      if (value === 'cancelled') return styles.statusCancel;
+      if (value === 'completed') return styles.statusCompleted;
+      if (value === 'pending for training') return styles.statusInProgress;
+    }
+    return '';
+  }
+
+  function getConfirmationStatusClassName(header, value) {
+    if (header === 'confirmation_status') {
+      if (value === 'postponed') return styles.statusPostponed;
+      if (value === 'waiting confirmation') return styles.statusWaiting;
+      if (value === 'cancelled') return styles.statusCancelled;
+      if (value === 'confirmed') return styles.statusConfirmed;
+      if (value === 'waiting for date') return styles.statusWaitingDate;
     }
     return '';
   }
@@ -137,71 +207,44 @@ export const Profile = () => {
       <LeftDiv />
 
       <div className={styles.rightDiv}>
-        <div className={styles.header}>
+        {/* <div className={styles.header}>
           <p>Task Overview</p>
-        </div>
+        </div> */}
 
-        <div className={styles.overview}>
-
-          <div className={styles.totalTask}>
-            <h4>{allData?.meta?.total}</h4>
-            <p>Total Task</p>
-          </div>
-
-          <div className={styles.pending}>
-            <h4>{ticketsAll?.filter(ticket => ticket.status === "Pending").length ?? 0}</h4>
-            <p>Pending</p>
-          </div>
-
-          <div className={styles.ongoing}>
-            <h4>{ticketsAll?.filter(ticket => ticket.status === "pending for training").length ?? 0}</h4>
-            <p>Pending for Training</p>
-          </div>
-
-          <div className={styles.done}>
-            <h4>{ticketsAll?.filter(ticket => ticket.status === "Completed").length ?? 0}</h4>
-            <p>Done</p>
-          </div>
-
-          <div className={styles.cancelled}>
-            <h4>{ticketsAll?.filter(ticket => ticket.status === "Cancelled").length ?? 0}</h4>
-            <p>Cancelled</p>
-          </div>
-
-        </div>
+        <Overview />
 
 
         <div className={styles.filter_buttons}>
-          <button onClick={()=> setStatus('')}>All</button>
-          <button onClick={()=> setStatus('pending')}>Pending</button>
-          <button onClick={()=> setStatus('pending for training')}>Pending for Training</button>
-          <button onClick={()=> setStatus('done')}>Done</button>
-          <button onClick={()=> setStatus('cancelled')}>Cancelled</button>
+          <button onClick={() => setStatus('')} className={status === '' ? styles.activeBtn : styles.filterBtn}>All</button>
+          <button onClick={() => setStatus('pending')} className={status === 'pending' ? styles.activeBtn : styles.filterBtn}>Pending</button>
+          <button onClick={() => setStatus('pending for training')} className={status === 'pending for training' ? styles.activeBtn : styles.filterBtn}>Pending for Training</button>
+          <button onClick={() => setStatus('done')} className={status === 'done' ? styles.activeBtn : styles.filterBtn}>Done</button>
+          <button onClick={() => setStatus('cancelled')} className={status === 'cancelled' ? styles.activeBtn : styles.filterBtn}>Cancelled</button>
         </div>
 
         <div className={styles.filter}>
-          <div className={styles.dropdown}>
+          <div className={styles.datefilter}>
             <label htmlFor="startDate">From: </label>
-                <input
-                  type="date"
-                  id="startDate"
-                  name="startDate"
-                  value={startDate}
-                  onChange={handleStartDateChange}
-                  className={styles.dateInput}
-                />
+            <input
+              type="date"
+              id="startDate"
+              name="startDate"
+              value={startDate}
+              onChange={handleStartDateChange}
+              className={styles.dateInput}
+            />
             <label htmlFor="endDate">To: </label>
-                <input
-                  type="date"
-                  id="endDate"
-                  name="endDate"
-                  value={endDate}
-                  onChange={handleEndDateChange}
-                  min={startDate}
-                  className={styles.dateInput}
-                />
-              <button type='button' onClick={resetStartEndDate}>Reset</button>
-            
+            <input
+              type="date"
+              id="endDate"
+              name="endDate"
+              value={endDate}
+              onChange={handleEndDateChange}
+              min={startDate}
+              className={styles.dateInput}
+            />
+            <button type='button' title='Reset Date Filter' onClick={resetStartEndDate}>Reset</button>
+
           </div>
           {/* <button>Filter</button> */}
           <div className={styles.filterButton}>
@@ -213,11 +256,11 @@ export const Profile = () => {
             </button>
           </div>
         </div>
-        
+
 
         {showFilters && (
           <>
-            {ticketHeader?.map(item => (
+            {ticketHeader?.filter(item => item !== 'id').map(item => (
               <div key={item} className={styles.filterDiv}>
                 <label htmlFor={item}>{item}</label>
                 <input
@@ -227,8 +270,6 @@ export const Profile = () => {
                   id={item}
                   value={item}
                   checked={filters?.includes(item)}
-                  disabled={filters.length >= 5 && !filters.includes(item)}
-                  title={filters.length >= 5 && !filters.includes(item) ? "You can only select up to 5 filters" : ""}
                 />
               </div>
             ))}
@@ -241,7 +282,7 @@ export const Profile = () => {
             <thead>
               <tr>
                 {filters.map(header => (
-                  <th key={header} onClick={() => handleSort(header)}>{header}</th>
+                  <th title={`Sort by ${header}`} key={header} onClick={() => handleSort(header)}>{header}</th>
                 ))}
                 <th>Action</th>
               </tr>
@@ -250,12 +291,14 @@ export const Profile = () => {
               {tickets?.map(ticket => (
                 <tr key={ticket.id}>
                   {Object.keys(ticket).map(header => (
-                    <td className={getClassName(header, ticket[header])}>{(header === 'date' || header === 'end_date') ?
-                      formatDateDDMMYY(ticket[header]) :
-                      ticket[header]
-                    }</td>
+                    <td style={{ whiteSpace: 'pre-wrap' }} key={header} className={`${styles.tableCell} ${getClassName(header, ticket[header])} `}>
+                      {(header === 'date' || header === 'end_date') ? formatDateDDMMYY(ticket[header]) : (header === 'description') ? truncateWords(ticket[header], 50) : (header === 'confirmation_status') ? <span className={`${getConfirmationStatusClassName(header, ticket[header])}`} >{ticket[header]}</span> : ticket[header]}
+                    </td>
                   ))}
-                  <td><button>View Action</button></td>
+                  <td>
+                    <button className={styles.actionBtn} title='Quick Edit'><FaEdit /></button>
+                    <button onClick={() => navigate(`/dashboard/ticket/${ticket.id}`)} className={styles.actionBtn} title='See Details'><FaEye /></button>
+                  </td>
                 </tr>
               ))}
             </tbody>

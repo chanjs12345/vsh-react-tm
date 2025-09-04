@@ -8,6 +8,8 @@ import { RequireAuth } from './features/auth/requireAuth'
 import { ToastContainer, Slide } from 'react-toastify'
 import { Profile } from './features/profile/profile'
 import { OneTicket } from './features/ticketDetail/oneTicket'
+import { PreTickets } from './features/preTicket/preTicket'
+import { ConfirmedTickets } from './features/Ticket/confirmTicket'
 
 function App() {
 
@@ -27,6 +29,8 @@ function App() {
         <Route path="product/tab" element={<Default />} />
         <Route path="*" element={<Error />} />
         <Route path="ticket/:id" element={<OneTicket/>}/>
+        <Route path="opentickets" element={<PreTickets/>}/>
+        <Route path="confirmedtickets" element={<ConfirmedTickets/>}/>
       </Route>
       </Route>
 

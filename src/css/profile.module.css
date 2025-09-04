@@ -99,32 +99,42 @@
   min-height: 40px;
 }
 
-.dropdown {
+.datefilter {
   display: flex;
-  gap: 4px;
+  gap: 12px;
   align-items: center;
   margin-left: 8px;
 }
 
-.dropdown label {
+.datefilter label {
   font-size: 12px;
 }
 
-.dropdown select {
+/* .datefilter select {
   background: white;
   color: black;
   padding: 2px 4px;
   width: 120px;
   border-radius: 4px;
   font-size: 12px;
+} */
+
+.datefilter input {
+  background: white;
+  color: black;
+  padding: 2px 4px;
+  width: 120px;
+  border: none;
+  font-size: 12px;
+  border-bottom: 1px solid rgb(228, 227, 227);
 }
 
-.dropdown option {
+.datefilter option {
   background-color: white;
   color: black;
 }
 
-.dropdown button{
+.datefilter button{
   background: white;
   color: black;
   padding: 2px 4px;
@@ -134,15 +144,21 @@
   margin-left: 4px;
 }
 
-.dropdown button:hover{
+.datefilter button:hover{
   background: black;
   color: white;
+  transform: none;
 }
 
 
 .filter {
   display: flex;
   justify-content: space-between;
+  background-color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* .filter button{
@@ -278,7 +294,8 @@
   margin-left: 8px;
 }
 
-.filter_buttons button{
+.filterBtn,
+.activeBtn{
   background: white;
   color: #007bff;
   border: none;
@@ -289,11 +306,16 @@
   font-weight: 400;
 }
 
-.filter_buttons button:hover{
+.filterBtn:hover{
     background: #0056b3;
   color: white;
 }
 
+.activeBtn {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
 
 .filterButton {
   background: white;
@@ -320,10 +342,11 @@
 .filterButton:hover {
   background:#004AAD;
   color: white;
+  transform: none;
 }
 
 .filterButton:active {
-  transform: scale(0.97);
+  transform: none;
 }
 
 
@@ -387,11 +410,12 @@
 
 
 .table thead {
-  background: linear-gradient(135deg, #4a69bd 0%, #3742fa 100%);
+  /* background: linear-gradient(135deg, #4a69bd 0%, #3742fa 100%); */
+  background: white;
 }
 
 .table th {
-  color: white;
+  color: rgb(138, 158, 184);
   font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;
@@ -399,11 +423,14 @@
   padding: 12px 16px;
   text-align: left;
   border: none;
+  border-bottom: 1px solid #f1f5f9;
+  transition: 0.3s;
 }
 
 .table th:hover {
   cursor: pointer;
   background-color: #007bff;
+  color: white;
 }
 
 .table th:first-child {
@@ -449,18 +476,23 @@
 
 
 .table td button {
-  background: white;
-  color: #007bff;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 14px;
+  background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    min-width: 40px;
 }
 
 .table td button:hover {
   background: #0056b3;
-  color: white;
+    color: white;
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
 }
 
 .actionCell {
@@ -470,20 +502,122 @@
 }
 
 .pagination {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  margin-bottom: 12px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
-.pagination button {
-  background: white;
-  color: black;
+.pageButton,
+.activePage {
+    background: white;
+    color: #007bff;
+    border: 2px solid #007bff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    min-width: 40px;
 }
 
-.pagination button:hover {
-  background-color: #0056b3;
-  color: white;
+.pageButton:hover {
+    background: #007bff;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.activePage {
+    background: #007bff;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Status Styles */
+.statusDone,
+.statusCompleted {
+    color: #28a745 !important;
+    font-weight: 600;
+    background: rgba(40, 167, 69, 0.1);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.statusPending {
+    color: #c4b705 !important;
+    font-weight: 600;
+    background: rgba(255, 238, 7, 0.377);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.statusCancel {
+    color: #dc3545 !important;
+    font-weight: 600;
+    background: rgba(220, 53, 69, 0.1);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.statusInProgress {
+    color: #fd7e14 !important;
+    font-weight: 600;
+    background: rgba(253, 126, 20, 0.1);
+    padding: 4px 8px;
+    text-align: center;
+}
+
+
+.statusPostponed {
+  color: rgba(255, 193, 7, 0.9) !important;
+  font-weight: 600;
+  background: rgba(255, 193, 7, 0.15);
+  border: 1px solid rgba(255, 193, 7, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusWaiting {
+  color: rgba(23, 162, 184, 0.9) !important;
+  font-weight: 600;
+  background: rgba(23, 162, 184, 0.15);
+  border: 1px solid rgba(23, 162, 184, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusCancelled {
+  color: rgba(220, 53, 69, 0.9) !important;
+  font-weight: 600;
+  background: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusConfirmed {
+  color: rgba(40, 167, 69, 0.9) !important;
+  font-weight: 600;
+  background: rgba(40, 167, 69, 0.15);
+  border: 1px solid rgba(40, 167, 69, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.statusWaitingDate {
+  color: rgba(255, 193, 7, 0.9) !important;
+  font-weight: 600;
+  background: rgba(255, 193, 7, 0.15);
+  border: 1px solid rgba(255, 193, 7, 0.6);
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
 @media (max-width: 1024px) {

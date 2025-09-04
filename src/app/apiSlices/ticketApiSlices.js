@@ -29,10 +29,21 @@ export const ticketApiSlice = apiSlice.injectEndpoints({
             ]
           : [{ type: "Ticket", id: "LIST" }],
     }),
+    createTicket: builder.mutation({
+      query:(newTicket)=>({
+        url:`/tickets`,
+        method:'POST',
+        body: newTicket,
+        headers: {
+          "Content-Type": 'application/json'
+        }  
+      }),
+      invalidatesTags: [{ type: "Ticket", id: "LIST" }]
+    })
   }),
 });
 
-export const { useGetTicketsQuery } = ticketApiSlice;
+export const { useGetTicketsQuery, useCreateTicketMutation } = ticketApiSlice;
 
 // --- Selectors ---
 
